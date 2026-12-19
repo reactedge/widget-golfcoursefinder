@@ -1,19 +1,25 @@
 {
   "id": "golfcoursefinder",
   "widget": "golfcoursefinder",
-  "description": "Searches for UK golf courses by postcode and radius, with a map and distance-ranked results.",
-  "exampleContract": {
-    "data": {
-      "title": "Find golf courses near you",
-      "defaultCenter": { "lat": 52.3555, "lng": -1.1743 },
-      "zoom": 7,
-      "country": "gb"
-    },
-    "integration": {
-      "requires": ["googleMaps", "golfcoursesApi"]
-    }
-  },
-  "contractFile": "default.json",
+  "description": "Help visitors discover nearby golf courses by UK postcode and search radius, explore their locations on Google Maps and compare distances using cards or a table.",
+  "useCases": [
+    "Display the search title defined in the contract.",
+    "Allow visitors to search for golf courses using a UK postcode.",
+    "Allow visitors to select a search radius of 5, 10, 25 or 50 miles.",
+    "Indicate when a golf course search is in progress.",
+    "Display matching golf courses in the proximity order supplied by the search service.",
+    "Display each golf course's name, location when available and distance from the searched postcode.",
+    "Allow visitors to expand and collapse a table comparing the matching golf courses and their distances.",
+    "Display an interactive Google Map when the Google Maps integration is available.",
+    "Apply the initial map centre and zoom level defined in the contract.",
+    "Centre the map on the searched postcode when its geographical coordinates can be resolved.",
+    "Display a map marker for each matching golf course with available geographical coordinates.",
+    "Allow visitors to select a map marker to identify the corresponding golf course.",
+    "Indicate the number of matching golf courses above the map.",
+    "Keep search results available when the Google Maps integration is unavailable.",
+    "Inform visitors when no golf courses are found within the selected radius.",
+    "Inform visitors when the search service is unavailable or a search fails."
+  ],
   "signals": {
     "consumes": [],
     "emits": []
