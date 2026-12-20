@@ -1,16 +1,11 @@
 import { renderToString } from "react-dom/server";
-import { WIDGET_ID, type ReactEdgeRuntimeConfig } from "../config/Config.ts";
-import { WidgetView } from "../view/WidgetView.tsx";
+import { WidgetComponent } from "./WidgetComponent.tsx";
 
 export function renderHtml(
     contract: unknown,
-    runtime: ReactEdgeRuntimeConfig,
+    runtime?: unknown,
 ): string {
-    return renderToString(
-        <div className={`reactedge-${WIDGET_ID}`}>
-            <WidgetView contract={contract} runtime={runtime} />
-        </div>,
-    );
+    return renderToString(<WidgetComponent contract={contract} runtime={runtime} />);
 }
 
 export { buildBootstrap, loadRuntime } from "./bootstrap.ts";
