@@ -13,7 +13,9 @@ export const WidgetConfigSchema = z.object({
         country: z.string().regex(/^[a-z]{2}$/i),
     }).strict(),
     integration: z.object({
-        requires: z.array(z.enum(["googleMaps", "golfcoursesApi"])).min(1),
+        requires: z.array(z.enum(["googleMaps", "golfcoursesApi"]))
+            .refine(names => names.includes("golfcoursesApi") && new Set(names).size === names.length,
+                "Declare golfcoursesApi once and optionally googleMaps once."),
     }).strict(),
     translations: z.record(z.string(), z.string()).optional(),
 }).strict();
