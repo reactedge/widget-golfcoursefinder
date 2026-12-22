@@ -3,13 +3,13 @@ import { z } from "zod";
 export const SchemaRuntimeConfig = z.object({
     integrations: z.object({
         golfcoursesApi: z.object({
-            api: z.string().url(),
-        }).strict(),
+            api: z.url({ protocol: /^https?$/ }),
+        }),
         googleMaps: z.object({
-            apiKey: z.string().min(1),
+            apiKey: z.string().trim().min(1),
         }).optional(),
-    }).passthrough(),
-}).passthrough();
+    }),
+});
 
 export type SchemaRuntimeConfig = z.infer<typeof SchemaRuntimeConfig>;
 

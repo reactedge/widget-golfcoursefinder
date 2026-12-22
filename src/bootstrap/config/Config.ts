@@ -4,13 +4,17 @@ import {
     parseRuntimeConfig,
     type SchemaRuntimeConfig,
 } from "./ConfigSchemaRuntime.ts";
-import type { GolfCourseFinderConfig } from "../../domain/golf-course.types.ts";
 
-export type WidgetConfig = GolfCourseFinderConfig;
-
+export type PreviewWidgetConfig = Readonly<SchemaWidgetConfig & { integrations?: never }>;
+export type ResolvedWidgetConfig = Readonly<SchemaWidgetConfig & SchemaRuntimeConfig>;
+export type WidgetConfig = ResolvedWidgetConfig;
 export type ReactEdgeRuntimeConfig = SchemaRuntimeConfig;
 
 export const WIDGET_ID = "golfcoursefinder";
+
+export function readPreviewConfig(contract: unknown): PreviewWidgetConfig {
+    return Object.freeze(parseConfig(contract));
+}
 
 export function readWidgetConfig(
     contract: unknown,
@@ -21,13 +25,13 @@ export function readWidgetConfig(
         const parsedContract = parseConfig(contract);
         const parsedRuntime = parseRuntimeConfig(runtime);
         const resolved = resolveConfig(parsedContract, parsedRuntime);
-        activity?.log("bootstrap", "Config resolved", resolved);
-        return Object.freeze(resolved);
+        activity?.log("bootstrap", "Config resolved", parsedContract);
+        return resolved;
     } catch (error) {
         activity?.log(
             "bootstrap",
             "Invalid widget contract or runtime configuration",
-            error instanceof Error ? error.message : error,
+            undefined,
             "error",
         );
         throw error;
@@ -38,14 +42,5 @@ export function resolveConfig(
     widget: SchemaWidgetConfig,
     runtime: SchemaRuntimeConfig,
 ): WidgetConfig {
-    return {
-        data: widget.data,
-        integrations: {
-            golfcoursesApi: runtime.integrations.golfcoursesApi,
-            ...(runtime.integrations.googleMaps
-                ? { googleMaps: runtime.integrations.googleMaps }
-                : {}),
-        },
-        ...(widget.translations ? { translations: widget.translations } : {}),
-    } satisfies GolfCourseFinderConfig;
+    return Object.freeze({ ...widget, integrations: runtime.integrations });
 }
